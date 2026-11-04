@@ -278,7 +278,8 @@ namespace Slimey_Arcades
             };
             foreach(Cell Neighbor in Neighbors)
             {
-                if (WasCut && StartingCell.HasCutter() && Neighbor.HasCutter())
+                //if (WasCut && StartingCell.HasCutter() && Neighbor.HasCutter())
+                if (Neighbor == null || (WasCut && StartingCell.HasCutter() && Neighbor.HasCutter()))
                 {
                     continue;
                 }

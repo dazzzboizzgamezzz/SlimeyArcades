@@ -17,6 +17,7 @@ namespace Slimey_Arcades
         private Vector2 StartPos { get; set; }
         private Button ContinueButton { get; set; }
         private int Level {  get; set; }
+        private int MaxLevel { get; set; } = 5;
         public Notifier Notifier { get; init; } = new();
         public PauseWindow(Vector2 Pos, int CurrentLevel) : base(new Transform((int)Pos.X, (int)Pos.Y, 400, 200), Color.DarkGray)
         {
@@ -91,6 +92,7 @@ namespace Slimey_Arcades
                     WindowState = "Win";
                     WindowText = "You Win!";
                     ContinueButton.Function = () => ChangeLevel(Level + 1);
+                    if (Level == MaxLevel) ContinueButton.IsActive = false;
                     break;
                 case NOTTYPES.LOSE:
                     Container.MoveAllChildren(this, StartPos);

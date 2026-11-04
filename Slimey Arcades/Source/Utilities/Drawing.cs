@@ -88,9 +88,9 @@ namespace Slimey_Arcades
         public int Width { get; set; }
         public int Height { get; set; }
         public float Scale { get; set; }
-        private float PRotation {  get; set; }
-        public float Rotation { get => PRotation; set => PRotation = value * MathHelper.Pi; }
-        //public float Rotation { get; set; }
+        //private float PRotation {  get; set; }
+        public float Rotation { get => rotation; set => rotation = value * MathHelper.Pi; }
+        private float rotation = 0;
         public Vector2 Origin { get; set; }
         public Vector2 Center { get => new Vector2(X + Width / 2, Y + Height / 2); }
         public static Transform None { get => new Transform(0, 0, 0, 0); }
@@ -111,8 +111,6 @@ namespace Slimey_Arcades
         private int layerdepth = 1;
         public int LayerIndex { get => layerindex; set => layerindex = Math.Min(value, 9); }
         private int layerindex = 1;
-        //public int LayerDepth {  get; set; } = 1;
-        //public int LayerIndex { get; set; } = 1;
         public float Layer { get => LayerIndex * (float)Math.Pow(10, -LayerDepth); }
         public LayerData() { }
     }

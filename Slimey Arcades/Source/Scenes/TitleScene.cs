@@ -12,20 +12,20 @@ namespace Slimey_Arcades
         }
         public override void Load()
         {
-            Text Title = new Text(new Transform(450, 100, 300, 100), "Slimey Arcades", NewScale: 0.5f);
+            Text Title = new Text(new Transform(400, 100, 300, 100), "Slimey Arcades", NewScale: 0.5f);
             Container.ObjectsToLoad.Add(Title);
 
-            Button LevelSelect = new Button(new Transform(100, 400, 200, 50), Shapes.Square, Color.Gray, "Level Select", true);
+            Button LevelSelect = new Button(new Transform(500, 400, 200, 50), Shapes.Square, Color.Gray, "Level Select", true);
             LevelSelect.Function = () => { NextScene = new LevelSelectScene(); };
             Container.ObjectsToLoad.Add(LevelSelect);
 
-            Button Debug = new Button(new Transform(400, 400, 200, 50), Shapes.Square, Color.Gray, "Debug", true);
+            Button Debug = new Button(new Transform(200, 400, 200, 50), Shapes.Square, Color.Gray, "Debug", true);
             Debug.Function = () => { NextScene = new DebugScene(); };
             Container.ObjectsToLoad.Add(Debug);
 
-            Button Options = new Button(new Transform(700, 400, 200, 50), Shapes.Square, Color.Gray, "Options", true);
-            Options.Function = () => { };
-            Container.ObjectsToLoad.Add(Options);
+            //Button Options = new Button(new Transform(800, 400, 200, 50), Shapes.Square, Color.Gray, "Options", true);
+            //Options.Function = () => { };
+            //Container.ObjectsToLoad.Add(Options);
         }
     }
 }

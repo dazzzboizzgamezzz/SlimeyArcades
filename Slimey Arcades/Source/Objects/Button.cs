@@ -54,7 +54,11 @@ namespace Slimey_Arcades
         {
             try
             {
-                if (!IsActive) return;
+                if (!IsActive)
+                {
+                    Sprite.IsVisible = false;
+                    return;
+                }
                 if (Highlightable)
                 {
                     if (UnHighlight == ColorManager.None) UnHighlight = new Color(Sprite.Color.R - 30, Sprite.Color.G - 30, Sprite.Color.B - 30);
