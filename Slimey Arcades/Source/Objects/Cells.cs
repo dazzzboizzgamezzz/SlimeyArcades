@@ -1,6 +1,9 @@
 ﻿//using Slimey_Arcades.Managers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework;
 
 namespace Slimey_Arcades
@@ -120,7 +123,8 @@ namespace Slimey_Arcades
                     case CELLOBJECTS.BARREL:
                         NewObject = null;
                         Slime NewBarrel = new Slime(this, 5);
-                        NewBarrel.CanStick = false;
+                        //NewBarrel.IsBarrel = false;
+                        //NewBarrel.IsBarrel = true;
                         Barrel = NewBarrel;
                         Container.ObjectsToLoad.Add(Barrel);
                         ToDelete.AddRange(new List<CELLOBJECTS> { CELLOBJECTS.WALL, CELLOBJECTS.PIT});
@@ -184,8 +188,11 @@ namespace Slimey_Arcades
         public Cell TargetCell { get; set; }
         public int DistanceToCenter { get; set; }
         public int Type { get; init; }
-        public bool CanStick { get; set; } = true;
+        //public bool CanStick { get; set; } = true;
+        public bool IsBarrel { get; init; } = false;
         public bool WasCut { get; set; } = false;
+        public Cell LastCell { get; set; }
+        public Guid ID { get; init; } = Guid.NewGuid();
         public Slime(Cell Cell, int NewSlimeType) : base(new Transform(Cell.Transform.X + 5, Cell.Transform.Y + 5, Cell.Transform.Width - 10, Cell.Transform.Height - 10), Cell.Sprite.Color, Cell.Col, Cell.Row)
         {
             Type = NewSlimeType;
@@ -197,7 +204,8 @@ namespace Slimey_Arcades
                 case 2: Sprite.Color = ColorHelp.BlueSlime; break;
                 case 3: Sprite.Color = ColorHelp.YellowSlime; break;
                 case 4: Sprite.Color = ColorHelp.PinkSlime; break;
-                case 5: Sprite.Color = ColorHelp.Barrel; break;
+                //case 5: Sprite.Color = ColorHelp.Barrel; break;
+                case 5: Sprite.Color = ColorHelp.Barrel; IsBarrel = true; break;
             }
             Properties = null;
             RedProperties = null;
@@ -217,6 +225,21 @@ namespace Slimey_Arcades
                 Col = TargetCell.Col;
                 Row = TargetCell.Row;
             }
+        }
+        public Slime Clone()
+        {
+            return (Slime)MemberwiseClone();
+        }
+        public void CopyProperties(Slime OtherSlime)
+        {
+            //foreach(PropertyInfo Property in typeof(Slime).GetProperties().Where(p => p.CanWrite))
+            //{
+            //    Property.SetValue(this, Property.GetValue(OtherSlime));
+            //}
+            TargetCell = OtherSlime.TargetCell;
+            DistanceToCenter = OtherSlime.DistanceToCenter;
+            WasCut = OtherSlime.WasCut;
+            LastCell = OtherSlime.LastCell;
         }
     }
     public enum CELLOBJECTS

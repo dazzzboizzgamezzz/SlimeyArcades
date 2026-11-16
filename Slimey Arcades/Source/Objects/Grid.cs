@@ -17,6 +17,7 @@ namespace Slimey_Arcades
         public int CellSize { get; init; }
         protected int CellGap { get; init; }
         protected Slime[] Slimes { get; init; } = new Slime[5];
+        protected CELLOBJECTS GridState { get; set; } = CELLOBJECTS.RSWITCH;
         private enum GRIDDATA
         {
             NONE = -1,
@@ -118,28 +119,30 @@ namespace Slimey_Arcades
 
             return Neighbors;
         }
-        public void SwitchRedBlue(CELLOBJECTS SwitchType)
+        //public void SwitchRedBlue(CELLOBJECTS SwitchType)
+        public void SwitchRedBlue(CELLOBJECTS NewSwitchState)
         {
-            CELLOBJECTS OtherSwitch = SwitchType == CELLOBJECTS.RSWITCH ? CELLOBJECTS.BSWITCH : CELLOBJECTS.RSWITCH;
+            CELLOBJECTS OtherSwitch = NewSwitchState == CELLOBJECTS.RSWITCH ? CELLOBJECTS.BSWITCH : CELLOBJECTS.RSWITCH;
             foreach(Cell Cell in Cells)
             {
-                if (Cell.Properties.Contains(SwitchType)) 
+                if (Cell.Properties.Contains(NewSwitchState)) 
                 {
-                    Cell.Properties.Remove(SwitchType);
+                    Cell.Properties.Remove(NewSwitchState);
                     Cell.Properties.Add(OtherSwitch);
                     Cell.ParseProperties();
                 }
-                if (SwitchType == CELLOBJECTS.RSWITCH && Cell.RedProperties.Count > 0)
+                if (NewSwitchState == CELLOBJECTS.RSWITCH && Cell.RedProperties.Count > 0)
                 {
                     Cell.Properties = new(Cell.RedProperties);
                     Cell.ParseProperties();
                 }
-                else if (SwitchType == CELLOBJECTS.BSWITCH && Cell.BlueProperties.Count > 0)
+                else if (NewSwitchState == CELLOBJECTS.BSWITCH && Cell.BlueProperties.Count > 0)
                 {
                     Cell.Properties = new(Cell.BlueProperties);
                     Cell.ParseProperties();
                 }
             }
+            GridState = NewSwitchState;
         }
         private void GetStartingLevel(int NewLevel)
         {
@@ -161,9 +164,11 @@ namespace Slimey_Arcades
         {
             try
             {
-                string SceneFolder = Directory.GetCurrentDirectory() + "\\Levels";
+                //string SceneFolder = Directory.GetCurrentDirectory() + "\\Levels";
+                string SceneFolder = Path.Combine(Directory.GetCurrentDirectory(), "Levels");
                 Directory.CreateDirectory(SceneFolder);
-                string LevelFile = SceneFolder + "\\Level" + Level.ToString() + ".csv";
+                //string LevelFile = SceneFolder + "\\Level" + Level.ToString() + ".csv";
+                string LevelFile = Path.Combine(SceneFolder, "Level" + Level.ToString() + ".csv");
                 string Data = "";
                 using (StreamWriter Writer = new StreamWriter(LevelFile))
                 {
@@ -202,7 +207,9 @@ namespace Slimey_Arcades
         {
             try
             {
-                string LevelFile = Directory.GetCurrentDirectory() + "\\Levels" + "\\Level" + Level.ToString() + ".csv";
+                //string LevelFile = Directory.GetCurrentDirectory() + "\\Levels" + "\\Level" + Level.ToString() + ".csv";
+                string FileName = "Level" + Level.ToString() + ".csv";
+                string LevelFile = Path.Combine(Directory.GetCurrentDirectory(), "Levels", FileName);
                 if (File.Exists(LevelFile))
                 {
                     CELLOBJECTS SwitchType = 0;
