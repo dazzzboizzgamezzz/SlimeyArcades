@@ -6,9 +6,6 @@ namespace Slimey_Arcades
 {
     public class Game1 : Game
     {
-        //GraphicsDeviceManager Graphics;
-        //SceneController SceneController;
-        //SpriteBatch SpriteBatch;
         private GraphicsDeviceManager Graphics { get; init; }
         private SceneController SceneController { get; set; }
         SpriteBatch SpriteBatch { get; set; }

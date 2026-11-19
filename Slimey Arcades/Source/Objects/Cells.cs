@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-//using System.Reflection;
-//using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework;
 
 namespace Slimey_Arcades
@@ -226,13 +224,6 @@ namespace Slimey_Arcades
         {
             return (Slime)MemberwiseClone();
         }
-        //public void CopyProperties(Slime OtherSlime)
-        //{
-        //    TargetCell = OtherSlime.TargetCell;
-        //    DistanceToCenter = OtherSlime.DistanceToCenter;
-        //    WasCut = OtherSlime.WasCut;
-        //    LastCell = OtherSlime.LastCell;
-        //}
     }
     public enum CELLOBJECTS
     {

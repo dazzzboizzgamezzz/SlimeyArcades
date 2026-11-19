@@ -5,7 +5,6 @@ namespace Slimey_Arcades
 {
     class DebugScene : Scene
     {
-        //public DebugGrid Grid { get; set; }
         private DebugGrid Grid { get; set; }
         private int Rows { get; set; } = 11;
         private int Cols { get; set; } = 11;
@@ -16,7 +15,6 @@ namespace Slimey_Arcades
         private SaveLoadWindow SaveLoadWindow { get; set; }
         private ScreenMover ScreenMover { get; set; }
         private bool LoadLevel { get; init; } 
-        //public DebugScene() : base(Color.CornflowerBlue)
         public DebugScene(bool LoadLevel0 = false) : base(Color.CornflowerBlue)
         {
             LoadLevel = LoadLevel0;

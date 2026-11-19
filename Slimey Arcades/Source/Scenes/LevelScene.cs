@@ -21,12 +21,16 @@ namespace Slimey_Arcades
             Container.ObjectsToLoad.Add(PauseWindow);
             Container.LoadObjects(this, 3);
 
-            LevelGrid = new LevelGrid(200, 100, Level);
+            //LevelGrid = new LevelGrid(200, 100, Level);
+            LevelGrid = new LevelGrid(200, 50, Level);
             Container.ObjectsToLoad.Add(LevelGrid);
+
+            Transform MenuButtonTransform = new Transform(900, 300, 200, 50);
 
             if (!Debug)
             {
-                MenuButton = new Button(new Transform(800, 300, 200, 50), Shapes.Square, Color.Gray, "Return to level select");
+                //MenuButton = new Button(new Transform(800, 300, 200, 50), Shapes.Square, Color.Gray, "Return to level select");
+                MenuButton = new Button(MenuButtonTransform, Shapes.Square, Color.Gray, "Return to level select");
                 MenuButton.Function = () =>
                 {
                     LevelSelectScene NewScene = new LevelSelectScene();
@@ -35,10 +39,10 @@ namespace Slimey_Arcades
             }
             else
             {
-                MenuButton = new Button(new Transform(800, 300, 200, 50), Shapes.Square, Color.Gray, "Return to debug");
+                //MenuButton = new Button(new Transform(800, 300, 200, 50), Shapes.Square, Color.Gray, "Return to debug");
+                MenuButton = new Button(MenuButtonTransform, Shapes.Square, Color.Gray, "Return to debug");
                 MenuButton.Function = () =>
                 {
-                    //NextScene = new DebugScene();
                     NextScene = new DebugScene(true);
                 };
             }

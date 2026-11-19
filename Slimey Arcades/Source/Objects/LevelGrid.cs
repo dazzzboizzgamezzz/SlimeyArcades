@@ -2,15 +2,12 @@
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
-//using System.Collections.Immutable;
 using System.Linq;
-//using System.Reflection;
 
 namespace Slimey_Arcades
 {
     public class LevelGrid : Grid
     {
-        //private List<Keys> PressedKeys { get; set; } = new();
         private List<Slime> ActiveSlimes { get; set; } = new();
         private Slime Player { get; set; }
         private Polygon WallOutline { get; set; }
@@ -36,36 +33,6 @@ namespace Slimey_Arcades
             {
                 if (!Paused)
                 {
-                    //List<Keys> CurrentKeys = Keyboard.GetState().GetPressedKeys().ToList();
-                    //foreach (Keys Key in CurrentKeys) 
-                    //{ 
-                    //    if (KeyManager.ArrowKeys.ContainsKey(Key) && !PressedKeys.Contains(Key))
-                    //    {
-                    //        PressedKeys.Add(Key);
-                    //        Move(KeyManager.ArrowKeys[Key]);
-                    //    }
-                    //    bool CanRotate = true;
-                    //    foreach (Keys OtherKey in PressedKeys) 
-                    //    {
-                    //        if (KeyManager.ArrowKeys.ContainsKey(OtherKey)) { CanRotate = false; break; }
-                    //    }
-                    //    if (CanRotate && !PressedKeys.Contains(Key))
-                    //    {
-                    //        if (Key == Keys.Q) { Rotate("CounterClockwise"); PressedKeys.Add(Key); }
-                    //        if (Key == Keys.E) { Rotate("Clockwise"); PressedKeys.Add(Key); }
-                    //    }
-                    //    if (Key == Keys.Z && !PressedKeys.Contains(Keys.Z) && MoveList.Count > 0 )
-                    //    {
-                    //        UndoMove();
-                    //        PressedKeys.Add(Keys.Z);
-                    //    }
-                    //}
-                    //Prevents the key buttons from being held down
-                    //for (int i = 0; i < PressedKeys.Count; i++)
-                    //{
-                    //    Keys Key = PressedKeys[i];
-                    //    if (Keyboard.GetState().IsKeyUp(Key)) { PressedKeys.Remove(Key); i--; }
-                    //}
                     bool CanRotate = true;
                     foreach (KeyValuePair<Keys, string> Keys in KeyManager.ArrowKeys)
                     {
@@ -176,7 +143,6 @@ namespace Slimey_Arcades
                     if (!NeighborCheck) PitCount++;
                 }
             }
-            //if (GetCellCount(CELLOBJECTS.PIT) == ActiveSlimes.Count)
             if (PitCount == ActiveSlimes.Count)
             {
                 foreach (Slime Slime in ActiveSlimes)
@@ -192,12 +158,6 @@ namespace Slimey_Arcades
         }
         private void MoveSlimesToTargets()
         {
-            //for (int i = 0; i < ActiveSlimes.Count; i++)
-            //{
-            //    Slime Slime = ActiveSlimes[i];
-            //    Slime.MoveToTarget();
-            //    Fusion(Slime);
-            //}
             FuseAllSlimes();
             foreach (Slime Slime in Slimes) { Slime.WasCut = false; }
             ActiveSlimes = ActiveSlimes.OrderBy(Slime => Slime.DistanceToCenter).ToList();
@@ -525,7 +485,6 @@ namespace Slimey_Arcades
 
             MoveSlimesToTargets();
         }
-
         private void StopRotating(Cell TargetCell) 
         {
             WallOutline.Transform.Pos = new Vector2(TargetCell.Transform.Pos.X, TargetCell.Transform.Pos.Y);

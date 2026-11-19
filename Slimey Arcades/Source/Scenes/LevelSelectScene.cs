@@ -10,9 +10,11 @@ namespace Slimey_Arcades.Scenes
         }
         public override void Load()
         {
-            for (int i = 0; i < 5; i++)
+            //for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 4; i++)
             {
-                for (int j = 0; j < 1; j++)
+                //for (int j = 0; j < 1; j++)
+                for (int j = 0; j < 2; j++)
                 {
                     int Col = i + 1;
                     int Row = j + 1;
@@ -21,7 +23,8 @@ namespace Slimey_Arcades.Scenes
                     int Width = 125;
                     int Height = 50;
                     Transform ButtonTransform = new Transform(X, Y, Width, Height);
-                    int CurrentLevel = Col + (j * 5);
+                    //int CurrentLevel = Col + (j * 5);
+                    int CurrentLevel = Col + (j * 4);
                     string LevelName = "Level " + CurrentLevel.ToString();
                     Button NewButton = new Button(ButtonTransform, Shapes.Square, Color.Gray, LevelName, true);
                     NewButton.Function = () => SetLevel(CurrentLevel);

@@ -35,7 +35,6 @@ namespace Slimey_Arcades
                 Container.LoadObjects(this);
                 Container.DestroyObjects();
                 MoveScreen();
-                //MouseControl.Reset();
             }
             catch
             {
