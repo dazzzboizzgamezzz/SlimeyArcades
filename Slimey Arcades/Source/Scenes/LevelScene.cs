@@ -38,7 +38,8 @@ namespace Slimey_Arcades
                 MenuButton = new Button(new Transform(800, 300, 200, 50), Shapes.Square, Color.Gray, "Return to debug");
                 MenuButton.Function = () =>
                 {
-                    NextScene = new DebugScene();
+                    //NextScene = new DebugScene();
+                    NextScene = new DebugScene(true);
                 };
             }
             Container.ObjectsToLoad.Add(MenuButton);

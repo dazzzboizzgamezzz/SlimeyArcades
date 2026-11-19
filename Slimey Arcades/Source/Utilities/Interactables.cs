@@ -1,5 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Slimey_Arcades
 {
@@ -56,6 +58,40 @@ namespace Slimey_Arcades
             if (LeftClicked && Mouse.GetState().LeftButton == ButtonState.Released)
             {
                 LeftClicked = false;
+            }
+        }
+    }
+    public static class KeyControl
+    {
+        private static List<Keys> PressedKeys { get; set; } = new();
+        public static bool KeyPressed(Keys Key)
+        {
+            bool KeyIsPressed = false;
+            List<Keys> CurrentKeys = Keyboard.GetState().GetPressedKeys().ToList();
+
+            if (!PressedKeys.Contains(Key) && CurrentKeys.Contains(Key))
+            {
+                KeyIsPressed = true;
+                PressedKeys.Add(Key);
+            }
+
+            return KeyIsPressed;
+        }
+        public static bool KeyHeld(Keys Key)
+        {
+            if (Keyboard.GetState().GetPressedKeys().ToList().Contains(Key)) return true;
+            else return false;
+        }
+        public static void Reset()
+        {
+            List<Keys> CurrentKeys = Keyboard.GetState().GetPressedKeys().ToList();
+            for(int i = 0; i < PressedKeys.Count; i++)
+            {
+                if (!CurrentKeys.Contains(PressedKeys[i]))
+                {
+                    PressedKeys.RemoveAt(i);
+                    i--;
+                } 
             }
         }
     }

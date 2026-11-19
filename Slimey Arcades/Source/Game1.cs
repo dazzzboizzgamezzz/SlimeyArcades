@@ -60,6 +60,7 @@ namespace Slimey_Arcades
         {
             SceneController.Update();
             MouseControl.Reset();
+            KeyControl.Reset();
         }
 
         protected override void Draw(GameTime gameTime)

@@ -3,10 +3,10 @@ using Microsoft.Xna.Framework.Input;
 
 namespace Slimey_Arcades
 {
-    //class NewDebugScene : Scene
     class DebugScene : Scene
     {
-        public DebugGrid Grid { get; set; }
+        //public DebugGrid Grid { get; set; }
+        private DebugGrid Grid { get; set; }
         private int Rows { get; set; } = 11;
         private int Cols { get; set; } = 11;
         private Button ColDownButton { get; set; }
@@ -15,14 +15,16 @@ namespace Slimey_Arcades
         private Button RowDownButton { get; set; }
         private SaveLoadWindow SaveLoadWindow { get; set; }
         private ScreenMover ScreenMover { get; set; }
-        //public NewDebugScene() : base(Color.CornflowerBlue)
-        public DebugScene() : base(Color.CornflowerBlue)
+        private bool LoadLevel { get; init; } 
+        //public DebugScene() : base(Color.CornflowerBlue)
+        public DebugScene(bool LoadLevel0 = false) : base(Color.CornflowerBlue)
         {
-            
+            LoadLevel = LoadLevel0;
         }
         public override void Load()
         {
             Grid = new DebugGrid(Cols, Rows);
+            if (LoadLevel) Grid.LoadLevel(0);
             Container.ObjectsToLoad.Add(Grid);
 
             DebugSelect Test = new DebugSelect();

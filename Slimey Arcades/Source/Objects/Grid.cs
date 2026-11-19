@@ -119,7 +119,6 @@ namespace Slimey_Arcades
 
             return Neighbors;
         }
-        //public void SwitchRedBlue(CELLOBJECTS SwitchType)
         public void SwitchRedBlue(CELLOBJECTS NewSwitchState)
         {
             CELLOBJECTS OtherSwitch = NewSwitchState == CELLOBJECTS.RSWITCH ? CELLOBJECTS.BSWITCH : CELLOBJECTS.RSWITCH;
@@ -164,10 +163,8 @@ namespace Slimey_Arcades
         {
             try
             {
-                //string SceneFolder = Directory.GetCurrentDirectory() + "\\Levels";
                 string SceneFolder = Path.Combine(Directory.GetCurrentDirectory(), "Levels");
                 Directory.CreateDirectory(SceneFolder);
-                //string LevelFile = SceneFolder + "\\Level" + Level.ToString() + ".csv";
                 string LevelFile = Path.Combine(SceneFolder, "Level" + Level.ToString() + ".csv");
                 string Data = "";
                 using (StreamWriter Writer = new StreamWriter(LevelFile))
@@ -207,7 +204,6 @@ namespace Slimey_Arcades
         {
             try
             {
-                //string LevelFile = Directory.GetCurrentDirectory() + "\\Levels" + "\\Level" + Level.ToString() + ".csv";
                 string FileName = "Level" + Level.ToString() + ".csv";
                 string LevelFile = Path.Combine(Directory.GetCurrentDirectory(), "Levels", FileName);
                 if (File.Exists(LevelFile))

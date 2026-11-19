@@ -2,15 +2,15 @@
 using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
+//using System.Collections.Immutable;
 using System.Linq;
-using System.Reflection;
+//using System.Reflection;
 
 namespace Slimey_Arcades
 {
     public class LevelGrid : Grid
     {
-        private List<Keys> PressedKeys { get; set; } = new();
+        //private List<Keys> PressedKeys { get; set; } = new();
         private List<Slime> ActiveSlimes { get; set; } = new();
         private Slime Player { get; set; }
         private Polygon WallOutline { get; set; }
@@ -36,36 +36,48 @@ namespace Slimey_Arcades
             {
                 if (!Paused)
                 {
-                    List<Keys> CurrentKeys = Keyboard.GetState().GetPressedKeys().ToList();
-                    foreach (Keys Key in CurrentKeys) 
-                    { 
-                        if (KeyManager.ArrowKeys.ContainsKey(Key) && !PressedKeys.Contains(Key))
-                        {
-                            PressedKeys.Add(Key);
-                            Move(KeyManager.ArrowKeys[Key]);
-                        }
-                        bool CanRotate = true;
-                        foreach (Keys OtherKey in PressedKeys) 
-                        {
-                            if (KeyManager.ArrowKeys.ContainsKey(OtherKey)) { CanRotate = false; break; }
-                        }
-                        if (CanRotate && !PressedKeys.Contains(Key))
-                        {
-                            if (Key == Keys.Q) { Rotate("CounterClockwise"); PressedKeys.Add(Key); }
-                            if (Key == Keys.E) { Rotate("Clockwise"); PressedKeys.Add(Key); }
-                        }
-                        if (Key == Keys.Z && !PressedKeys.Contains(Keys.Z) && MoveList.Count > 0 )
-                        {
-                            UndoMove();
-                            PressedKeys.Add(Keys.Z);
-                        }
-                    }
+                    //List<Keys> CurrentKeys = Keyboard.GetState().GetPressedKeys().ToList();
+                    //foreach (Keys Key in CurrentKeys) 
+                    //{ 
+                    //    if (KeyManager.ArrowKeys.ContainsKey(Key) && !PressedKeys.Contains(Key))
+                    //    {
+                    //        PressedKeys.Add(Key);
+                    //        Move(KeyManager.ArrowKeys[Key]);
+                    //    }
+                    //    bool CanRotate = true;
+                    //    foreach (Keys OtherKey in PressedKeys) 
+                    //    {
+                    //        if (KeyManager.ArrowKeys.ContainsKey(OtherKey)) { CanRotate = false; break; }
+                    //    }
+                    //    if (CanRotate && !PressedKeys.Contains(Key))
+                    //    {
+                    //        if (Key == Keys.Q) { Rotate("CounterClockwise"); PressedKeys.Add(Key); }
+                    //        if (Key == Keys.E) { Rotate("Clockwise"); PressedKeys.Add(Key); }
+                    //    }
+                    //    if (Key == Keys.Z && !PressedKeys.Contains(Keys.Z) && MoveList.Count > 0 )
+                    //    {
+                    //        UndoMove();
+                    //        PressedKeys.Add(Keys.Z);
+                    //    }
+                    //}
                     //Prevents the key buttons from being held down
-                    for (int i = 0; i < PressedKeys.Count; i++)
+                    //for (int i = 0; i < PressedKeys.Count; i++)
+                    //{
+                    //    Keys Key = PressedKeys[i];
+                    //    if (Keyboard.GetState().IsKeyUp(Key)) { PressedKeys.Remove(Key); i--; }
+                    //}
+                    bool CanRotate = true;
+                    foreach (KeyValuePair<Keys, string> Keys in KeyManager.ArrowKeys)
                     {
-                        Keys Key = PressedKeys[i];
-                        if (Keyboard.GetState().IsKeyUp(Key)) { PressedKeys.Remove(Key); i--; }
+                        if (KeyControl.KeyPressed(Keys.Key))
+                        {
+                            Move(Keys.Value);
+                        }
+                        if (KeyControl.KeyHeld(Keys.Key)) CanRotate = false;
                     }
+                    if (KeyControl.KeyPressed(Keys.Q) && CanRotate) Rotate("CounterClockwise"); 
+                    if (KeyControl.KeyPressed(Keys.E) && CanRotate) Rotate("Clockwise");
+                    if (KeyControl.KeyPressed(Keys.Z)) UndoMove();
                 }
                 //Reset the wall outline after a certain time, which is set in the rotation function
                 if (Timer >= 0)
@@ -145,7 +157,27 @@ namespace Slimey_Arcades
         private bool PitCheck()
         {
             bool HitPit = false;
-            if (GetCellCount(CELLOBJECTS.PIT) == ActiveSlimes.Count)
+            int PitCount = 0;
+            foreach(Slime Slime in ActiveSlimes)
+            {
+                Cell SlimeCell = GetCell(Slime.TargetCell.ColRowVec);
+                if (SlimeCell.Properties.Contains(CELLOBJECTS.PIT))
+                {
+                    bool NeighborCheck = false;
+                    foreach(Cell Neighbor in GetNeighbors(SlimeCell))
+                    {
+                        Slime NeighborSlime = GetCellSlime(Neighbor);
+                        if (NeighborSlime != null && NeighborSlime != Slime && !Neighbor.Properties.Contains(CELLOBJECTS.PIT))
+                        {
+                            NeighborCheck = true;
+                            break;
+                        }
+                    }
+                    if (!NeighborCheck) PitCount++;
+                }
+            }
+            //if (GetCellCount(CELLOBJECTS.PIT) == ActiveSlimes.Count)
+            if (PitCount == ActiveSlimes.Count)
             {
                 foreach (Slime Slime in ActiveSlimes)
                 {
@@ -160,12 +192,13 @@ namespace Slimey_Arcades
         }
         private void MoveSlimesToTargets()
         {
-            for (int i = 0; i < ActiveSlimes.Count; i++)
-            {
-                Slime Slime = ActiveSlimes[i];
-                Slime.MoveToTarget();
-                Fusion(Slime);
-            }
+            //for (int i = 0; i < ActiveSlimes.Count; i++)
+            //{
+            //    Slime Slime = ActiveSlimes[i];
+            //    Slime.MoveToTarget();
+            //    Fusion(Slime);
+            //}
+            FuseAllSlimes();
             foreach (Slime Slime in Slimes) { Slime.WasCut = false; }
             ActiveSlimes = ActiveSlimes.OrderBy(Slime => Slime.DistanceToCenter).ToList();
             StretchSlimes();
@@ -173,8 +206,6 @@ namespace Slimey_Arcades
         }
         private void StoreMoveData()
         {
-            //Slime[] ActiveSlimeCopy = new Slime[ActiveSlimes.Count];
-            //ActiveSlimes.CopyTo(ActiveSlimeCopy);
             List<Slime> ActiveSlimesCopy = new();
             foreach (Slime Slime in ActiveSlimes) ActiveSlimesCopy.Add(Slime.Clone());
             MoveData LastMove = new MoveData(ActiveSlimesCopy, GridState);
@@ -308,7 +339,6 @@ namespace Slimey_Arcades
         }
         private void Fusion(Slime StartingSlime)
         {
-            //bool IsSlime = StartingSlime.IsBarrel;
             bool WasCut = StartingSlime.WasCut;
             Cell StartingCell = StartingSlime.TargetCell;
             List<Cell> Neighbors = new()
@@ -320,12 +350,10 @@ namespace Slimey_Arcades
             };
             foreach(Cell Neighbor in Neighbors)
             {
-                //if (WasCut && StartingCell.HasCutter() && Neighbor.HasCutter())
                 if (Neighbor == null || (WasCut && StartingCell.HasCutter() && Neighbor.HasCutter()))
                 {
                     continue;
                 }
-                //if (Neighbor.Barrel != null && IsSlime)
                 if (Neighbor.Barrel != null && !StartingSlime.IsBarrel)
                 {
                     if (Neighbor.Barrel.WasCut)
@@ -348,6 +376,15 @@ namespace Slimey_Arcades
                         ActiveSlimes.Add(Slime);
                     }
                 }
+            }
+        }
+        private void FuseAllSlimes()
+        {
+            for (int i = 0; i < ActiveSlimes.Count; i++)
+            {
+                Slime Slime = ActiveSlimes[i];
+                Slime.MoveToTarget();
+                Fusion(Slime);
             }
         }
         private void CheckWin()
@@ -410,89 +447,76 @@ namespace Slimey_Arcades
         }
         private void Rotate(string Direction)
         {
-            //if (ActiveSlimes.Count == 1) return;
             if (ActiveSlimes.Count > 1)
             {
+                List<Slime> SlimesToRotate = new(ActiveSlimes);
 
-            List<Slime> SlimesToRotate = new(ActiveSlimes);
-
-            for (int i = 1; i < SlimesToRotate.Count; i++)
-            {
-                Slime Slime = SlimesToRotate[i];
-
-                Vector2 RelPos = Slime.ColRowVec - Player.ColRowVec;
-                Vector2 TargetPos = Vector2.Zero;
-
-                if (Direction == "Clockwise") TargetPos = new Vector2(-RelPos.Y, RelPos.X);
-                if (Direction == "CounterClockwise") TargetPos = new Vector2(RelPos.Y, -RelPos.X);
-
-                Vector2 NextPos = RelPos;
-                Vector2 MovePos = (Math.Abs(RelPos.X) < Math.Abs(NextPos.Y)) ?
-                    MovePos = (NextPos.X < TargetPos.X) ? new Vector2(1, 0) : new Vector2(-1, 0) :
-                    MovePos = (NextPos.Y < TargetPos.Y) ? new Vector2(0, 1) : new Vector2(0, -1);
-
-                //bool FoundSlime = false;
-                Vector2 FusionTarget = MovePos;
-
-                while (NextPos != TargetPos)
+                for (int i = 1; i < SlimesToRotate.Count; i++)
                 {
-                    if (Math.Abs(MovePos.X) == 1 && NextPos.X == TargetPos.X)
-                    {
+                    Slime Slime = SlimesToRotate[i];
+
+                    Vector2 RelPos = Slime.ColRowVec - Player.ColRowVec;
+                    Vector2 TargetPos = Vector2.Zero;
+
+                    if (Direction == "Clockwise") TargetPos = new Vector2(-RelPos.Y, RelPos.X);
+                    if (Direction == "CounterClockwise") TargetPos = new Vector2(RelPos.Y, -RelPos.X);
+
+                    Vector2 NextPos = RelPos;
+                    Vector2 MovePos = (Math.Abs(RelPos.X) < Math.Abs(NextPos.Y)) ?
+                        MovePos = (NextPos.X < TargetPos.X) ? new Vector2(1, 0) : new Vector2(-1, 0) :
                         MovePos = (NextPos.Y < TargetPos.Y) ? new Vector2(0, 1) : new Vector2(0, -1);
-                    }
-                    if (Math.Abs(MovePos.Y) == 1 && NextPos.Y == TargetPos.Y)
+
+                    Vector2 FusionTarget = MovePos;
+
+                    while (NextPos != TargetPos)
                     {
-                        MovePos = (NextPos.X < TargetPos.X) ? new Vector2(1, 0) : new Vector2(-1, 0);
+                        if (Math.Abs(MovePos.X) == 1 && NextPos.X == TargetPos.X)
+                        {
+                            MovePos = (NextPos.Y < TargetPos.Y) ? new Vector2(0, 1) : new Vector2(0, -1);
+                        }
+                        if (Math.Abs(MovePos.Y) == 1 && NextPos.Y == TargetPos.Y)
+                        {
+                            MovePos = (NextPos.X < TargetPos.X) ? new Vector2(1, 0) : new Vector2(-1, 0);
+                        }
+
+                        NextPos += MovePos;
+
+                        Cell NextCell = GetCell(Player.ColRowVec + NextPos);
+
+                        if (NextCell.Properties.Contains(CELLOBJECTS.WALL)) { StopRotating(NextCell); return; }
+                        Slime NeighborSlime = CheckForSlimes(NextCell);
+                        if (NeighborSlime == null) continue;
+                        if (Slime.IsBarrel && NeighborSlime.IsBarrel)
+                        {
+                            GetCell(NeighborSlime.Col, NeighborSlime.Row).Barrel = null;
+                            NeighborSlime.TargetCell = GetCell(NextCell.ColRowVec + MovePos);
+                            NeighborSlime.MoveToTarget();
+                            NeighborSlime.TargetCell.Barrel = NeighborSlime;
+                        }
+                        else if (!SlimesToRotate.Contains(NeighborSlime))
+                        {
+                            NeighborSlime.DistanceToCenter = Slime.DistanceToCenter + 1;
+                            ActiveSlimes.Add(NeighborSlime);
+                            SlimesToRotate.Add(NeighborSlime);
+                            NeighborSlime.TargetCell = GetCell(Slime.ColRowVec + FusionTarget);
+                            NeighborSlime.MoveToTarget();
+
+                            if (FusionTarget.X > 0) FusionTarget += Vector2.UnitX;    
+                            if (FusionTarget.X < 0) FusionTarget -= Vector2.UnitX;    
+                            if (FusionTarget.Y > 0) FusionTarget += Vector2.UnitY;    
+                            if (FusionTarget.Y < 0) FusionTarget -= Vector2.UnitY;    
+                        }
                     }
-                        //MovePos = GetRotateMoveDirection(MovePos, NextPos, TargetPos);
-
-                    NextPos += MovePos;
-
-                    Cell NextCell = GetCell(Player.ColRowVec + NextPos);
-
-                    if (NextCell.Properties.Contains(CELLOBJECTS.WALL)) { StopRotating(NextCell); return; }
-                    //there is a bug if you collide with two slimes before hitting a wall, only one slime will fuse, fix when adding in barrel on barrel collisions.
-                    //if (!FoundSlime)
-                    //{
-                    Slime NeighborSlime = CheckForSlimes(NextCell);
-                    if (NeighborSlime == null) continue;
-                    if (Slime.IsBarrel && NeighborSlime.IsBarrel)
-                    {
-                        //MovePos = GetRotateMoveDirection(MovePos, NextPos, TargetPos);
-                        GetCell(NeighborSlime.Col, NeighborSlime.Row).Barrel = null;
-                        NeighborSlime.TargetCell = GetCell(NextCell.ColRowVec + MovePos);
-                        NeighborSlime.MoveToTarget();
-                        NeighborSlime.TargetCell.Barrel = NeighborSlime;
-                    }
-                    else if (!SlimesToRotate.Contains(NeighborSlime))
-                    //if (NeighborSlime != null && !SlimesToRotate.Contains(NeighborSlime))
-                    {
-                        //FoundSlime = true;
-                        NeighborSlime.DistanceToCenter = Slime.DistanceToCenter + 1;
-                        ActiveSlimes.Add(NeighborSlime);
-                        SlimesToRotate.Add(NeighborSlime);
-                        //NeighborSlime.TargetCell = GetCell(Slime.ColRowVec + MovePos);
-                        NeighborSlime.TargetCell = GetCell(Slime.ColRowVec + FusionTarget);
-                        NeighborSlime.MoveToTarget();
-
-                        if (FusionTarget.X > 0) FusionTarget += Vector2.UnitX;    
-                        if (FusionTarget.X < 0) FusionTarget -= Vector2.UnitX;    
-                        if (FusionTarget.Y > 0) FusionTarget += Vector2.UnitY;    
-                        if (FusionTarget.Y < 0) FusionTarget -= Vector2.UnitY;    
-                    }
-                    //}
+                    Slime.TargetCell = GetCell(TargetPos + Player.ColRowVec);
                 }
-                Slime.TargetCell = GetCell(TargetPos + Player.ColRowVec);
-            }
 
-            ActiveSlimes = SlimesToRotate;
+                ActiveSlimes = SlimesToRotate;
 
-            foreach (Slime Slime in ActiveSlimes)
-            {
-                if (Slime.TargetCell.Properties.Contains(CELLOBJECTS.RSWITCH)) { SwitchRedBlue(CELLOBJECTS.RSWITCH); break; }
-                else if (Slime.TargetCell.Properties.Contains(CELLOBJECTS.BSWITCH)) { SwitchRedBlue(CELLOBJECTS.BSWITCH); break; }
-            }
-
+                foreach (Slime Slime in ActiveSlimes)
+                {
+                    if (Slime.TargetCell.Properties.Contains(CELLOBJECTS.RSWITCH)) { SwitchRedBlue(CELLOBJECTS.RSWITCH); break; }
+                    else if (Slime.TargetCell.Properties.Contains(CELLOBJECTS.BSWITCH)) { SwitchRedBlue(CELLOBJECTS.BSWITCH); break; }
+                }
             }
 
             if (PitCheck()) return;
@@ -502,19 +526,6 @@ namespace Slimey_Arcades
             MoveSlimesToTargets();
         }
 
-        //private Vector2 GetRotateMoveDirection(Vector2 MovePos, Vector2 NextPos, Vector2 TargetPos)
-        //{
-        //    Vector2 NewMovePos = MovePos;
-        //    if (Math.Abs(MovePos.X) == 1 && NextPos.X == TargetPos.X)
-        //    {
-        //        NewMovePos = (NextPos.Y < TargetPos.Y) ? new Vector2(0, 1) : new Vector2(0, -1);
-        //    }
-        //    if (Math.Abs(MovePos.Y) == 1 && NextPos.Y == TargetPos.Y)
-        //    {
-        //        NewMovePos = (NextPos.X < TargetPos.X) ? new Vector2(1, 0) : new Vector2(-1, 0);
-        //    }
-        //    return NewMovePos;
-        //}
         private void StopRotating(Cell TargetCell) 
         {
             WallOutline.Transform.Pos = new Vector2(TargetCell.Transform.Pos.X, TargetCell.Transform.Pos.Y);
@@ -527,26 +538,21 @@ namespace Slimey_Arcades
         private void UndoMove()
         {
             //undoing the move after a fused slime has been cut on ice will not return the cut slime to its original position. Fix later.
+            if (MoveList.Count == 0) return;
             MoveData LastMove = MoveList.Pop();
-            //List<Slime> LastSlimes = LastMove.ActiveSlimes;
             List<Guid> LastSlimeIDs = LastMove.ActiveSlimes.Select(Slime => Slime.ID).ToList();
             if (LastMove.GridState != GridState) SwitchRedBlue(LastMove.GridState);
             List<Guid> ActiveSlimeIDs = ActiveSlimes.Select(Slime => Slime.ID).ToList();
 
-            //foreach (Slime OldSlime in LastSlimes)
             foreach (Guid OldSlimeID in LastSlimeIDs)
             {
                 Slime OldSlime = LastMove.ActiveSlimes.Find(Slime => Slime.ID == OldSlimeID);
                 Cell OldCell = GetCell(OldSlime.ColRowVec);
-                //if (!ActiveSlimes.Contains(OldSlime))
                 if (!ActiveSlimeIDs.Contains(OldSlimeID))
                 {
                     Slime SlimeToAdd = GetCellSlime(OldSlime.TargetCell);
                     if (SlimeToAdd != null)
                     {
-                        //SlimeToAdd = OldSlime;
-                        //SlimeToAdd.CopyProperties(OldSlime);
-                        //if (SlimeToAdd.IsBarrel) GetCell(SlimeToAdd.ColRowVec).Barrel = null;
                         SlimeToAdd.TargetCell = OldCell;
                         if (SlimeToAdd.IsBarrel) OldCell.Barrel = null;
                         ActiveSlimes.Add(SlimeToAdd);
@@ -557,21 +563,16 @@ namespace Slimey_Arcades
                 for (int i = 0; i < ActiveSlimes.Count; i++)
                 {
                     Slime Slime = ActiveSlimes[i];
-                    //if (!LastSlimes.Contains(Slime))
                     if (!LastSlimeIDs.Contains(Slime.ID))
                     {
                         ActiveSlimes.Remove(Slime);
                         ActiveSlimeIDs.Remove(Slime.ID);
                         Slime.TargetCell = Slime.LastCell;
-                        //Slime.MoveToTarget();
                         if (Slime.IsBarrel) GetCell(Slime.TargetCell.ColRowVec).Barrel = Slime;
                         i--;
                     }
                     else if (Slime.ID == OldSlime.ID)
                     {
-                        //Slime = OldSlime;
-                        //Slime.CopyProperties(OldSlime);
-                        //Slime.MoveToTarget();
                         Slime.TargetCell = OldCell;
                     }
                     Slime.MoveToTarget();

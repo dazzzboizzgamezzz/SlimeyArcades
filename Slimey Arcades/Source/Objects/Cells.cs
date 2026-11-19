@@ -1,9 +1,8 @@
-﻿//using Slimey_Arcades.Managers;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
-using System.Runtime.CompilerServices;
+//using System.Reflection;
+//using System.Runtime.CompilerServices;
 using Microsoft.Xna.Framework;
 
 namespace Slimey_Arcades
@@ -172,7 +171,6 @@ namespace Slimey_Arcades
                 case "Y": TextColor = ColorManager.Colors["YSlime"]; break;
                 case "P": TextColor = ColorManager.Colors["PSlime"]; break;
             }
-            //Transform TextTransform = new Transform(Transform.Rect);
             Transform TextTransform = new Transform(Transform.X, Transform.Y, Transform.Width, Transform.Height);
             Text GoalText = new Text(TextTransform, "Goal");
             GoalText.Color = TextColor;
@@ -188,7 +186,6 @@ namespace Slimey_Arcades
         public Cell TargetCell { get; set; }
         public int DistanceToCenter { get; set; }
         public int Type { get; init; }
-        //public bool CanStick { get; set; } = true;
         public bool IsBarrel { get; init; } = false;
         public bool WasCut { get; set; } = false;
         public Cell LastCell { get; set; }
@@ -204,7 +201,6 @@ namespace Slimey_Arcades
                 case 2: Sprite.Color = ColorHelp.BlueSlime; break;
                 case 3: Sprite.Color = ColorHelp.YellowSlime; break;
                 case 4: Sprite.Color = ColorHelp.PinkSlime; break;
-                //case 5: Sprite.Color = ColorHelp.Barrel; break;
                 case 5: Sprite.Color = ColorHelp.Barrel; IsBarrel = true; break;
             }
             Properties = null;
@@ -230,17 +226,13 @@ namespace Slimey_Arcades
         {
             return (Slime)MemberwiseClone();
         }
-        public void CopyProperties(Slime OtherSlime)
-        {
-            //foreach(PropertyInfo Property in typeof(Slime).GetProperties().Where(p => p.CanWrite))
-            //{
-            //    Property.SetValue(this, Property.GetValue(OtherSlime));
-            //}
-            TargetCell = OtherSlime.TargetCell;
-            DistanceToCenter = OtherSlime.DistanceToCenter;
-            WasCut = OtherSlime.WasCut;
-            LastCell = OtherSlime.LastCell;
-        }
+        //public void CopyProperties(Slime OtherSlime)
+        //{
+        //    TargetCell = OtherSlime.TargetCell;
+        //    DistanceToCenter = OtherSlime.DistanceToCenter;
+        //    WasCut = OtherSlime.WasCut;
+        //    LastCell = OtherSlime.LastCell;
+        //}
     }
     public enum CELLOBJECTS
     {
