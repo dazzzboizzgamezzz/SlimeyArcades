@@ -7,9 +7,11 @@ namespace Slimey_Arcades
     public class SaveLoadWindow : Window, INotifier
     {
         public Notifier Notifier { get; init; } = new();
-        public int SelectedLevel { get; set; } = 1;
+        public int SelectedLevel { get; set; }
+        //public int SelectedLevel { get; set; } = 1;
         private Text LevelText { get; init; }
-        public SaveLoadWindow(Vector2 Position) : base(new Transform((int)Position.X, (int)Position.Y, 250, 200), Color.DarkGray)
+        //public SaveLoadWindow(Vector2 Position) : base(new Transform((int)Position.X, (int)Position.Y, 250, 200), Color.DarkGray)
+        public SaveLoadWindow(Vector2 Position, int StartingLevel = 1) : base(new Transform((int)Position.X, (int)Position.Y, 250, 200), Color.DarkGray)
         {
             Text SelectText = new Text(new Transform((int)(Position.X + 40), (int)(Position.Y + 50), 150, 30), "Select Level:", NewScale: 0.2f);
             SelectText.Color = Color.White;
@@ -19,6 +21,7 @@ namespace Slimey_Arcades
             NumberOutline.Sprite.LayerData.LayerIndex = 9;
             SubObjects.Add(NumberOutline);
 
+            SelectedLevel = StartingLevel;  
             LevelText = new Text(new Transform((int)(Position.X + 90), (int)(Position.Y + 105), 40, 40), SelectedLevel.ToString(), NewScale: 0.28f);
             SubObjects.Add(LevelText);
 

@@ -67,6 +67,8 @@ namespace Slimey_Arcades
                 Slimes[i] = Slime;
                 Container.ObjectsToLoad.Add(Slimes[i]);
             }
+
+            if (NewLevel != null) LoadLevel((int)NewLevel);
         }
         public virtual void Update() { }
         protected virtual void ProcessNotifications(Notification Notification) { }
@@ -146,17 +148,25 @@ namespace Slimey_Arcades
         private void GetStartingLevel(int NewLevel)
         {
             string LevelFile = Directory.GetCurrentDirectory() + "\\Levels" + "\\Level" + NewLevel.ToString() + ".csv";
-            using (StreamReader Reader = new StreamReader(LevelFile))
+            if (File.Exists(LevelFile))
             {
-                string[] Data = Reader.ReadLine().Split(",");
-                GRIDDATA DataType = (GRIDDATA)int.Parse(Data[0]);
-                while (DataType != GRIDDATA.COLROW)
+                using (StreamReader Reader = new StreamReader(LevelFile))
                 {
-                    Data = Reader.ReadLine().Split(",");
-                    DataType = (GRIDDATA)int.Parse(Data[0]);
+                    string[] Data = Reader.ReadLine().Split(",");
+                    GRIDDATA DataType = (GRIDDATA)int.Parse(Data[0]);
+                    while (DataType != GRIDDATA.COLROW)
+                    {
+                        Data = Reader.ReadLine().Split(",");
+                        DataType = (GRIDDATA)int.Parse(Data[0]);
+                    }
+                    Cols = int.Parse(Data[1]);
+                    Rows = int.Parse(Data[2]);
                 }
-                Cols = int.Parse(Data[1]);
-                Rows = int.Parse(Data[2]);
+            }
+            else
+            {
+                LoadDefaultLevel();
+                GetStartingLevel(-1);
             }
         }
         public void SaveLevel(int Level)
@@ -277,7 +287,8 @@ namespace Slimey_Arcades
                 DefaultGrid.Cells[10, i].Properties.Add(CELLOBJECTS.WALL);
                 DefaultGrid.Cells[i, 10].Properties.Add(CELLOBJECTS.WALL);
             }
-            DefaultGrid.Slimes[0].TargetCell = Cells[5, 5];
+            //DefaultGrid.Slimes[0].TargetCell = Cells[5, 5];
+            DefaultGrid.Slimes[0].TargetCell = DefaultGrid.Cells[5, 5];
             DefaultGrid.Slimes[0].MoveToTarget();
             DefaultGrid.SaveLevel(-1);
         }

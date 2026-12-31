@@ -194,11 +194,16 @@ namespace Slimey_Arcades
             TargetCell = Cell;
             switch (Type)
             {
-                case 0: Sprite.Color = ColorHelp.GreenSlime; break;
-                case 1: Sprite.Color = ColorHelp.RedSlime; break;
-                case 2: Sprite.Color = ColorHelp.BlueSlime; break;
-                case 3: Sprite.Color = ColorHelp.YellowSlime; break;
-                case 4: Sprite.Color = ColorHelp.PinkSlime; break;
+                //case 0: Sprite.Color = ColorHelp.GreenSlime; break;
+                //case 1: Sprite.Color = ColorHelp.RedSlime; break;
+                //case 2: Sprite.Color = ColorHelp.BlueSlime; break;
+                //case 3: Sprite.Color = ColorHelp.YellowSlime; break;
+                //case 4: Sprite.Color = ColorHelp.PinkSlime; break;
+                case 0: Sprite.Texture = TextureManager.Textures["Greeny"]; Sprite.Color = Color.White; break;
+                case 1: Sprite.Texture = TextureManager.Textures["Reddy"]; Sprite.Color = Color.White; break;
+                case 2: Sprite.Texture = TextureManager.Textures["Bluy"]; Sprite.Color = Color.White; break;
+                case 3: Sprite.Texture = TextureManager.Textures["Yelly"]; Sprite.Color = Color.White; break;
+                case 4: Sprite.Texture = TextureManager.Textures["Pinky"]; Sprite.Color = Color.White; break;
                 case 5: Sprite.Color = ColorHelp.Barrel; IsBarrel = true; break;
             }
             Properties = null;

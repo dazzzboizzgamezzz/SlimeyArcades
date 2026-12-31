@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Slimey_Arcades.Scenes;
-using System.Collections.Generic;
+//using System.Collections.Generic;
 
 namespace Slimey_Arcades
 {
@@ -19,9 +19,11 @@ namespace Slimey_Arcades
             LevelSelect.Function = () => { NextScene = new LevelSelectScene(); };
             Container.ObjectsToLoad.Add(LevelSelect);
 
-            //Button Debug = new Button(new Transform(200, 400, 200, 50), Shapes.Square, Color.Gray, "Debug", true);
+            Button Debug = new Button(new Transform(200, 400, 200, 50), Shapes.Square, Color.Gray, "Debug", true);
             //Debug.Function = () => { NextScene = new DebugScene(); };
-            //Container.ObjectsToLoad.Add(Debug);
+            DebugSaveData DefaultDebug = new DebugSaveData(-1, null, 0);
+            Debug.Function = () => { NextScene = new DebugScene(DefaultDebug); };
+            Container.ObjectsToLoad.Add(Debug);
 
             //Button Options = new Button(new Transform(800, 400, 200, 50), Shapes.Square, Color.Gray, "Options", true);
             //Options.Function = () => { };

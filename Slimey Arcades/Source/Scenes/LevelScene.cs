@@ -9,10 +9,13 @@ namespace Slimey_Arcades
         private PauseWindow PauseWindow { get; set; }
         private Button MenuButton { get; set; }
         private LevelGrid LevelGrid { get; set; } = null;
-        public bool Debug { get; init; } = false;
-        public LevelScene(int NewLevel) : base (Color.CornflowerBlue)
+        //public bool Debug { get; init; } = false;
+        private DebugSaveData SaveData { get; init; }
+        //public LevelScene(int NewLevel) : base (Color.CornflowerBlue)
+        public LevelScene(int NewLevel, DebugSaveData NewSaveData = null) : base (Color.CornflowerBlue)
         {
             Level = NewLevel;
+            SaveData = NewSaveData;
         }
         public override void Load()
         {
@@ -27,7 +30,8 @@ namespace Slimey_Arcades
 
             Transform MenuButtonTransform = new Transform(900, 300, 200, 50);
 
-            if (!Debug)
+            //if (!Debug)
+            if (SaveData == null)
             {
                 //MenuButton = new Button(new Transform(800, 300, 200, 50), Shapes.Square, Color.Gray, "Return to level select");
                 MenuButton = new Button(MenuButtonTransform, Shapes.Square, Color.Gray, "Return to level select");
@@ -43,7 +47,8 @@ namespace Slimey_Arcades
                 MenuButton = new Button(MenuButtonTransform, Shapes.Square, Color.Gray, "Return to debug");
                 MenuButton.Function = () =>
                 {
-                    NextScene = new DebugScene(true);
+                    //NextScene = new DebugScene(true);
+                    NextScene = new DebugScene(SaveData);
                 };
             }
             Container.ObjectsToLoad.Add(MenuButton);

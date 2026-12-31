@@ -61,7 +61,8 @@ namespace Slimey_Arcades
                 }
                 if (Highlightable)
                 {
-                    if (UnHighlight == ColorManager.None) UnHighlight = new Color(Sprite.Color.R - 30, Sprite.Color.G - 30, Sprite.Color.B - 30);
+                    //if (UnHighlight == ColorManager.None) UnHighlight = new Color(Sprite.Color.R - 30, Sprite.Color.G - 30, Sprite.Color.B - 30);
+                    if (UnHighlight == ColorManager.None) UnHighlight = new Color(Sprite.Color.R - 30, Sprite.Color.G - 30, Sprite.Color.B - 30, Sprite.Color.A);
                     Sprite.Color = MouseControl.Hovering(Transform) ? UnHighlight : Highlight;
                 }
                 if (MouseControl.LeftClick(Transform)) Function();
@@ -83,6 +84,7 @@ namespace Slimey_Arcades
         public Transform Transform { get; set; }
         public Sprite Sprite { get; set; }
         public Button Button { get => Buttons[CurrentButton]; }
+        public int ButtonCount { get =>  Buttons.Count; }
         private List<Button> Buttons { get; init; }
         private int CurrentButton { get; set; } = 0;
         public LoopingButton(List<Button> NewButtons, Color? BGColor = null, Color? NewTriangleColor = null)
@@ -110,7 +112,8 @@ namespace Slimey_Arcades
                 Container.ObjectsToLoad.Add(NextButton);
             }
         }
-        private void LoopButtons(int Direction)
+        //private void LoopButtons(int Direction)
+        public void LoopButtons(int Direction)
         {
             Button.IsActive = false;
             CurrentButton = (CurrentButton + Direction) % Buttons.Count;

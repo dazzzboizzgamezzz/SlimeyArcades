@@ -134,7 +134,8 @@ namespace Slimey_Arcades
                     foreach(Cell Neighbor in GetNeighbors(SlimeCell))
                     {
                         Slime NeighborSlime = GetCellSlime(Neighbor);
-                        if (NeighborSlime != null && NeighborSlime != Slime && !Neighbor.Properties.Contains(CELLOBJECTS.PIT))
+                        //if (NeighborSlime != null && NeighborSlime != Slime && !Neighbor.Properties.Contains(CELLOBJECTS.PIT))
+                        if (NeighborSlime != null && !ActiveSlimes.Contains(NeighborSlime))
                         {
                             NeighborCheck = true;
                             break;

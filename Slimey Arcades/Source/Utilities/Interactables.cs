@@ -82,6 +82,17 @@ namespace Slimey_Arcades
             if (Keyboard.GetState().GetPressedKeys().ToList().Contains(Key)) return true;
             else return false;
         }
+        public static string KeySetPressed(Dictionary<Keys, string> KeyManagerSet)
+        {
+            string SetKeyPressed = null;
+
+            foreach( KeyValuePair<Keys, string> Keys in KeyManagerSet)
+            {
+                if (KeyPressed(Keys.Key)) SetKeyPressed = Keys.Value;
+            }
+
+            return SetKeyPressed;
+        }
         public static void Reset()
         {
             List<Keys> CurrentKeys = Keyboard.GetState().GetPressedKeys().ToList();
